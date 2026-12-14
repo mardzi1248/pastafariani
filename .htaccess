@@ -1,2 +1,2 @@
 RewriteEngine On
-RewriteRule ^\.well-known/acme-challenge/(.*)$ https://app.certkit.io/http-challenge/free/9e2232c5f8d0484db5c956baa2e0baca/*
+RewriteRule ^\.well-known/acme-challenge/(.*)$ https://certkit.io [R=301,L]
