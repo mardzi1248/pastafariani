@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cirkev Lietajúceho špagetového monštra – Pastafariáni Česko-Slovensko</title>
+<meta name="description" content="Cirkev Lietajúceho špagetového monštra – Pastafariáni Česko-Slovensko. Žiadne dogmy, len al dente. Ramen!">
+<link rel="icon" type="image/jpeg" href="./favicon.jpg">
+<link rel="apple-touch-icon" href="./favicon.jpg">
+<style>
+  :root {
+    --bg: #eef2f6; --surface: #ffffff; --ink: #16222e; --muted: #5a6877;
+    --line: #c9d3de; --accent: #1b4fd6; --accent-ink: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #10161d; --surface: #19222c; --ink: #e8eef4; --muted: #9aa8b6;
+            --line: #2d3a48; --accent: #6d94ff; --accent-ink: #0b1220; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body { margin: 0; min-height: 100%; }
+  body { background: var(--bg); color: var(--ink); line-height: 1.55;
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .bg { position: fixed; inset: 0; z-index: -2; margin: 0; background: #8fb4dc; overflow: hidden; }
+  .bg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .bg img.blur { display: none; position: absolute; inset: 0; object-fit: cover; object-position: center; filter: blur(26px) saturate(1.1); transform: scale(1.12); }
+  @media (max-aspect-ratio: 3/2) {
+    .bg img.blur { display: block; }
+    .bg img.main { position: relative; object-fit: contain; object-position: center 42%; }
+  }
+  .shade { position: fixed; inset: 0; z-index: -1; background: rgba(10,20,35,.62); opacity: 0; transition: opacity .25s ease; pointer-events: none; }
+  body:not([data-view="home"]) .shade { opacity: 1; }
+
+  /* Nenápadné tlačidlo lupy na mobile pre zväčšenie úvodného plagátu */
+  .zoom-btn {
+    display: none;
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right, 0px));
+    bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+    z-index: 9;
+    align-items: center;
+    gap: .4rem;
+    padding: .5rem .85rem;
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    font-size: .82rem;
+    font-weight: 700;
+    color: #3f2e17;
+    text-decoration: none;
+    background: linear-gradient(#f6ebcb, #e9d6a4);
+    border: 2px solid #9a7b43;
+    border-radius: 999px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.35);
+  }
+  .zoom-btn svg { width: 1rem; height: 1rem; stroke: currentColor; fill: none; stroke-width: 2; }
+  @media (max-width: 900px) {
+    body[data-view="home"] .zoom-btn { display: inline-flex; }
+  }
+
+  main { min-height: 100vh; min-height: 100dvh; padding: calc(4.75rem + env(safe-area-inset-top, 0px)) max(1.25rem, env(safe-area-inset-right, 0px)) calc(2.5rem + env(safe-area-inset-bottom, 0px)) max(1.25rem, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; align-items: center; }
+  .brand { color: #fff; text-decoration: none; font-weight: 700; font-size: 1.1rem; text-align: center; margin: .25rem 0 1.25rem; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+  body[data-view="home"] .brand { display: none; }
+  .page[hidden] { display: none; }
+  .page { width: 100%; max-width: 36rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.5rem; }
+  .page h2 { margin: 0 0 .75rem; font-size: 1.5rem; }
+  .page p { margin: 0 0 1rem; }
+  .page a { color: var(--accent); }
+  .muted { color: var(--muted); font-size: .85rem; }
+
+  nav { position: fixed; top: calc(.5rem + env(safe-area-inset-top, 0px)); left: 0; right: 0; z-index: 10; display: flex; justify-content: flex-start; gap: 2.2rem;
+        padding: 0 1.4rem; pointer-events: none; font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif; }
+  nav a { pointer-events: auto; position: relative; display: flex; align-items: center; justify-content: center; gap: .45rem;
+          min-width: 7.5rem; min-height: 44px; padding: .4rem 1rem; font-size: .85rem; font-weight: 700; color: #3f2e17; text-decoration: none; white-space: nowrap;
+          background: linear-gradient(#f6ebcb, #e9d6a4); border: 2px solid #9a7b43; border-radius: 3px;
+          filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); }
+  nav a:nth-child(2) { margin-right: auto; }
+  nav a::before, nav a::after { content: ""; position: absolute; top: .35rem; bottom: -.4rem; width: .95rem; background: #cdb274; z-index: -1; }
+  nav a::before { left: -.95rem; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 40% 50%); }
+  nav a::after { right: -.95rem; clip-path: polygon(0 0, 100% 0, 60% 50%, 100% 100%, 0 100%); }
+  nav a svg { width: 1.2rem; height: 1.2rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  nav a:hover { background: linear-gradient(#fff6dc, #f0deae); }
+  nav a[aria-current="page"] { background: #6b4f24; border-color: #4a3416; color: #f8edd0; }
+  nav a[aria-current="page"]::before, nav a[aria-current="page"]::after { background: #4a3416; }
+  nav a:focus-visible { outline: 3px solid #1b4fd6; outline-offset: 3px; }
+  @media (max-width: 900px) {
+    nav { gap: 1.85rem; padding: 0 1.2rem; }
+    nav a { min-width: 2.9rem; padding: .55rem .5rem; }
+    nav a svg { width: 1.35rem; height: 1.35rem; }
+    .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .scroll { background: linear-gradient(#f6ebcb, #ead8a7); border: 2px solid #9a7b43; color: #3f2e17;
+            font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif; box-shadow: 0 6px 24px rgba(0,0,0,.35); overflow-wrap: break-word; }
+  .scroll h2 { display: block; width: fit-content; max-width: calc(100% - 2.6rem); position: relative; isolation: isolate; margin: .25rem auto 1.6rem; padding: .4rem 1.6rem;
+               font-size: 1.3rem; text-align: center; color: #f8edd0; background: #6b4f24; border: 2px solid #4a3416;
+               border-radius: 3px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
+  .scroll h2::before, .scroll h2::after { content: ""; position: absolute; top: .45rem; bottom: -.5rem; width: 1.2rem; background: #4a3416; z-index: -1; }
+  .scroll h2::before { left: -1.2rem; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 40% 50%); }
+  .scroll h2::after { right: -1.2rem; clip-path: polygon(0 0, 100% 0, 60% 50%, 100% 100%, 0 100%); }
+  .press { list-style: none; margin: 0 0 1rem; padding: 0 1.2rem .4rem; display: grid; gap: 1.15rem; }
+  .press li { position: relative; isolation: isolate; padding: .7rem 1rem; background: linear-gradient(#fcf5de, #f1e2b6);
+              border: 2px solid #9a7b43; border-radius: 3px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.3)); }
+  .press li::before, .press li::after { content: ""; position: absolute; top: .4rem; bottom: -.4rem; width: .95rem; background: #cdb274; z-index: -1; }
+  .press li::before { left: -.95rem; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 40% 50%); }
+  .press li::after { right: -.95rem; clip-path: polygon(0 0, 100% 0, 60% 50%, 100% 100%, 0 100%); }
+  .press li:hover { background: linear-gradient(#fffaea, #f6e9c2); }
+  .press a { display: block; font-weight: 700; color: #3f2e17; text-decoration: none; min-height: 28px; }
+  .press a:hover { text-decoration: underline; }
+  #view-kto-sme { max-width: 40rem; }
+  .scroll h3 { display: block; width: fit-content; max-width: calc(100% - 2.6rem); position: relative; isolation: isolate; margin: 2rem auto 1.1rem; padding: .3rem 1.3rem;
+               font-size: 1.1rem; text-align: center; color: #f8edd0; background: #6b4f24; border: 2px solid #4a3416;
+               border-radius: 3px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
+  .scroll h3::before, .scroll h3::after { content: ""; position: absolute; top: .4rem; bottom: -.45rem; width: 1rem; background: #4a3416; z-index: -1; }
+  .scroll h3::before { left: -1rem; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 40% 50%); }
+  .scroll h3::after { right: -1rem; clip-path: polygon(0 0, 100% 0, 60% 50%, 100% 100%, 0 100%); }
+  .scroll h4 { margin: 1.4rem 0 .5rem; padding-bottom: .2rem; font-size: 1.05rem; color: #4a3416; border-bottom: 1px solid #b89a5e; }
+  .scroll p { margin: 0 0 1rem; }
+  .scroll .amen { text-align: center; font-weight: 700; font-style: italic; font-size: 1.15rem; }
+  body:not([data-view="home"]) .brand { display: none; }
+  #view-registracia, #view-kontakt { max-width: 32rem; }
+  .scroll label { color: #5a4423; font-weight: 700; }
+  .scroll input[type="text"], .scroll input[type="email"] { font-family: inherit; font-size: 16px; color: #3f2e17; background: #fffaea;
+        border: 2px solid #9a7b43; border-radius: 3px; min-height: 44px; }
+  .scroll input::placeholder { color: #9b855a; }
+  .scroll .ac ul { background: #fffaea; border: 2px solid #9a7b43; border-radius: 3px; }
+  .scroll .ac li { color: #3f2e17; min-height: 44px; align-items: center; }
+  .scroll .ac li small { color: #7a6238; }
+  .scroll .ac li[aria-selected="true"], .scroll .ac li:hover { background: #f1e2b6; }
+  .scroll button.send { position: relative; isolation: isolate; justify-self: center; margin: .4rem 1.2rem .2rem; padding: .6rem 2rem; min-height: 46px;
+        font-family: inherit; font-size: 1.05rem; font-weight: 700; color: #f8edd0; background: #6b4f24; border: 2px solid #4a3416;
+        border-radius: 3px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
+  .scroll button.send::before, .scroll button.send::after { content: ""; position: absolute; top: .45rem; bottom: -.45rem; width: 1rem; background: #4a3416; z-index: -1; }
+  .scroll button.send::before { left: -1rem; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 40% 50%); }
+  .scroll button.send::after { right: -1rem; clip-path: polygon(0 0, 100% 0, 60% 50%, 100% 100%, 0 100%); }
+  .scroll button.send:hover { background: #7d5d2b; }
+  .scroll .status { color: #3f2e17; font-weight: 700; text-align: center; }
+  .scroll .muted { color: #7a6238; }
+  .press .src { display: block; margin-top: .2rem; font-size: .8rem; color: #7a6238; }
+
+  form { display: grid; gap: 1rem; }
+  label { display: grid; gap: .3rem; font-size: .9rem; color: var(--muted); }
+  input[type="text"], input[type="email"] { font: inherit; font-size: 16px; color: var(--ink); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 6px; padding: .6rem .75rem; width: 100%; }
+  button.send { font: inherit; font-weight: 600; color: var(--accent-ink); background: var(--accent); border: 0; border-radius: 6px; padding: .7rem 1rem; cursor: pointer; }
+  button.send:disabled { opacity: .6; cursor: wait; }
+  .status { margin: 0; min-height: 1.4em; font-size: .95rem; }
+  .hp { position: absolute; left: -9999px; }
+  .ac { position: relative; }
+  .ac ul { list-style: none; margin: .25rem 0 0; padding: .25rem; position: absolute; left: 0; right: 0; z-index: 5;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 6px; max-height: 11rem; overflow-y: auto; }
+  .ac ul[hidden] { display: none; }
+  .ac li { display: flex; justify-content: space-between; gap: .5rem; padding: .45rem .6rem; border-radius: 4px; cursor: pointer; color: var(--ink); font-size: 1rem; }
+  .ac li small { color: var(--muted); }
+  .ac li[aria-selected="true"], .ac li:hover { background: var(--bg); }
+  @media (prefers-reduced-motion: reduce) { .shade { transition: none; } }
+  @media (max-width: 900px) {
+    nav { padding-left: max(1.2rem, env(safe-area-inset-left, 0px)); padding-right: max(1.2rem, env(safe-area-inset-right, 0px)); }
+  }
+  @media (max-width: 600px) {
+    .scroll .ac ul { top: auto; bottom: calc(100% + .25rem); margin: 0; }
+  }
+  @media (max-width: 480px) {
+    main { padding-left: max(.75rem, env(safe-area-inset-left, 0px)); padding-right: max(.75rem, env(safe-area-inset-right, 0px)); }
+    .page { padding: 1.1rem; }
+    .press { padding: 0 1.1rem .4rem; }
+    .scroll h2 { font-size: 1.2rem; }
+    .scroll h3 { font-size: 1rem; }
+  }
+  @media (max-height: 500px) {
+    nav { top: calc(.3rem + env(safe-area-inset-top, 0px)); }
+    nav a { min-width: 2.4rem; min-height: 38px; padding: .3rem .45rem; }
+    nav a svg { width: 1.1rem; height: 1.1rem; }
+    main { padding-top: calc(3.4rem + env(safe-area-inset-top, 0px)); }
+  }
+</style>
+</head>
+<body data-view="home">
+<figure class="bg">
+  <img class="blur" src="./pasta.jpeg" alt="" aria-hidden="true" onerror="this.onerror=null;this.src='./pastacz.jpeg'">
+  <img class="main" src="./pasta.jpeg" onerror="this.onerror=null;this.src='./pastacz.jpeg'" width="1344" height="756" alt="Lietajúce špagetové monštrum s pivom a slovenskou a českou vlajkou, nápis Cirkev Lietajúceho špagetového monštra – Pastafariáni Česko-Slovensko">
+</figure>
+<div class="shade"></div>
+
+<a class="zoom-btn" href="./pasta.jpeg" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/></svg>
+  <span>Zväčšiť plagát</span>
+</a>
+
+<main>
+  <h1 class="sr-only">Cirkev Lietajúceho špagetového monštra – Pastafariáni Česko-Slovensko</h1>
+  <a class="brand" href="#">Cirkev Lietajúceho špagetového monštra</a>
+
+  <section class="page scroll" id="view-kto-sme" hidden>
+    <h2>Kto sme</h2>
+    <h3>Čomu (ne)veríme?</h3>
+    <ul class="press">
+      <li><b>Žiadne dogmy, len al dente:</b> Nemáme prísne prikázania, iba osem „Radšej by som bol, keby si...“, ktoré nabádajú k ohľaduplnosti, zmyslu pre humor a nebraniu samých seba príliš vážne.</li>
+      <li><b>Piráti sú posvätní:</b> Sme presvedčení, že pokles počtu pirátov vo svete priamo súvisí s globálnym otepľovaním.</li>
+      <li><b>Cedník na hlave:</b> Náš posvätný pokrývkový odev pripomína, že viera má byť predovšetkým slobodná a radostná.</li>
+      <li><b>Piatok je sviatok:</b> Každý piatok oslavujeme oddychom, dobrým jedlom a vychladeným nápojom.</li>
+    </ul>
+    <h3>Prečo sme tu?</h3>
+    <p>Chceme spájať ľudí, ktorí majú radi inteligentnú satiru, podporujú sekulárnu spoločnosť a veria, že svet je lepším miestom, keď sa naň pozeráme s nadhľadom. Či už hľadáš komunitu, zaujímaš sa o slobodu vyznania, alebo len miluješ bolonskú omáčku – u nás máš dvere otvorené.</p>
+    <p class="amen">Ramen!</p>
+    <h3>Ako to celé začalo?</h3>
+    <p>Všetko sa to odohralo v roku 2005 v americkom štáte Kansas. Tamojšia školská rada sa vtedy rozhodovala, či na hodiny prírodných vied zaradí okrem evolučnej teórie aj takzvaný „inteligentný dizajn“ – teda myšlienku, že vesmír a život stvorila nejaká vyššia bytosť.</p>
+    <p>Mladému absolventovi fyziky menom Bobby Henderson to nedalo. Rozhodol sa poukázať na absurditu miešania vedy a viery tým najlepším možným spôsobom: logikou dotiahnutou do dokonalého extrému.</p>
+    <h4>Otvorený list, ktorý zmenil internet</h4>
+    <p>Bobby napísal školskej rade otvorený list. V ňom plne podporil snahu učiť v školách rôzne pohľady na vznik sveta – pod jednou podmienkou. Ak sa má ako vedecká teória vyučovať kreacionizmus, presne rovnaký čas vo vyučovaní musí dostať aj jeho vlastná teória: že vesmír stvorilo neviditeľné a nezistiteľné Lietajúce Špagetové Monštrum.</p>
+    <p>V liste predložil aj vlastné „dôkazy“:</p>
+    <ul class="press">
+      <li><b>Falošné stopy:</b> Monštrum zámerne upravuje výsledky vedeckých meraní svojím Nudľovým Chápadlom, aby to vyzeralo, že vesmír je oveľa starší, než v skutočnosti je.</li>
+      <li><b>Pirátska teória:</b> Príčinou globálneho otepľovania, zemetrasení a hurikánov je dramatický pokles počtu pirátov od 19. storočia.</li>
+    </ul>
+    <h4>Z recesie celosvetové hnutie</h4>
+    <p>Školská rada mu spočiatku neodpovedala, a tak Bobby list zverejnil na svojom webe. Reakcia bola okamžitá. Text sa stal virálnym hitom, ozvali sa mu tisíce ľudí z celého sveta a čoskoro vzniklo aj Evanjelium Lietajúceho Špagetového Monštra.</p>
+    <p>Z jedného vtipného protestného listu sa tak zrodilo celosvetové hnutie. Dnes pastafariáni na všetkých kontinentoch s nadhľadom pripomínajú, že veda patrí do škôl, humor do života a žiadna dogma by nemala mať monopol na pravdu.</p>
+    <h3>Základy viery</h3>
+    <p>Naša viera je ľahko stráviteľná, bez zbytočných kalórií dogmatizmu a otvorená každému, kto má rád zdravý rozum a cestoviny. Tu sú hlavné piliere, na ktorých stojí pastafarianizmus:</p>
+    <h4>1. Stvoriteľ: Lietajúce Špagetové Monštrum</h4>
+    <p>Veríme, že vesmír stvorilo neviditeľné a nezistiteľné Lietajúce Špagetové Monštrum (LŠM). Svoje dielo vytvorilo v priebehu štyroch dní (a potom si tri dni oddýchlo), pričom začalo horou, stromami a trpaslíkom. Keďže je Monštrum neviditeľné a dokáže prechádzať hmotou, všetky vedecké dôkazy o evolúcii či veku Zeme len zámerne naaranžovalo svojím Nudľovým Chápadlom, aby otestovalo našu vieru.</p>
+    <h4>2. Piráti sú naši svätí predkovia</h4>
+    <p>Piráti nie sú zlodeji a hrdlorezi – to je len ohováranie zo strany teológov zo stredoveku. V skutočnosti boli mierumilovní objavitelia a rozdávači sladkostí deťom. Navyše veríme, že úbytok pirátov vo svete je priamou príčinou globálneho otepľovania a prírodných katastrof.</p>
+    <h4>3. Posvätný deň: Piatok</h4>
+    <p>Každý piatok je pre nás najväčším sviatkom v týždni. Oslavujeme ho oddychom, dobrým jedlom, stretnutiami s priateľmi a vychladeným nápojom. Nemusíš chodiť do žiadneho chrámu – stačí si vyložiť nohy a užívať si koniec pracovného týždňa.</p>
+    <h4>4. Nebo (a peklo) s nadhľadom</h4>
+    <p>V pastafariánskom nebi nechýba pivná sopka (s čerstvým pivom podľa tvojej chuti) a továreň na striptérov či striptérky. Peklo vyzerá v podstate rovnako, len pivo je zvetrané a teplé a striptéri majú pohlavné choroby.</p>
+    <h4>5. Osem „Radšej by som bol, keby si...“</h4>
+    <p>Nemáme žiadne prikázania ani tresty. Monštrum zanechalo len osem priateľských odporúčaní, ktoré zhrňujú našu etiku:</p>
+    <ul class="press">
+      <li>Nebuď arogantný a nepovyšuj sa nad ostatných kvôli svojej viere (alebo neviere).</li>
+      <li>Neospravedlňuj ubližovanie druhým v mene viery.</li>
+      <li>Nesúď ľudí podľa toho, ako vyzerajú, čo nosia alebo koho milujú.</li>
+      <li>Rešpektuj súhlas a hranice vo vzťahoch – len medzi dospelými a dobrovoľne.</li>
+      <li>Nepodporuj nenávisť – radšej sa najedz a naberi silu na niečo zmysluplné.</li>
+      <li>Nestavaj drahé chrámy – peniaze sa dajú použiť oveľa lepšie na pomoc ľuďom a vzdelanie.</li>
+      <li>Nevnucuj svoju vieru ostatným (najmä nie zaklopaním na dvere v nedeľu ráno).</li>
+      <li>Správaj sa k druhým tak, ako chceš, aby sa správali oni k tebe (s výnimkou situácií, keď máte radi kožu a lubrikant – vtedy podľa dohody).</li>
+    </ul>
+    <h4>6. Cedník a modlitba</h4>
+    <p>Naším tradičným náboženským symbolom a pokrývkou hlavy je kuchynský cedník. A každú modlitbu či prípitok končíme slovom Ramen – na počesť skromných instantných rezancov, ktoré zachránili nejedného študenta.</p>
+    <h3>Ako sa stať pastafariánom?</h3>
+    <p>Dobrá správa: cesta k Nudľovému Chápadlu je kratšia než varenie špagiet al dente. Nečakajú ťa žiadne prijímacie skúšky, poplatky, tajné rituály ani otravné telefonáty.</p>
+    <p>Stačia ti len tri jednoduché kroky:</p>
+    <h4>1. Uver (alebo sa aspoň pousmej)</h4>
+    <p>Rozhodni sa, že si pastafarián. Nemusíš meniť svoj životný štýl, prestávať jesť ryžu ani odprisahať vernosť bolonskej omáčke. V pastafarianizme platí jediné pravidlo: ak sa cítiš byť pastafariánom, tak ním jednoducho si.</p>
+    <h4>2. Uvar si cestoviny (voliteľné, ale chutné)</h4>
+    <p>Osláv svoje rozhodnutie poriadnou porciou obľúbených cestovín. Či už dáš prednosť klasickým špagetám s mäsovými guľkami, penne, alebo rýchlym instantným rezancom, na konci nezabudni povedať Ramen.</p>
+    <h4>3. Pridaj sa k našej komunite</h4>
+    <p>Viera chutí najlepšie v dobrej spoločnosti. Ak chceš byť v obraze a spoznať ďalších ľudí s nadhľadom:</p>
+    <ul class="press">
+      <li>Sleduj nás na sociálnych sieťach a zapájaj sa do diskusií.</li>
+      <li>Príď na pivo – pravidelne sa stretávame (najmä v piatok, keďže je to náš posvätný deň).</li>
+      <li>Nasaď si cedník – ak máš odvahu a zmysel pre humor, môžeš si zaobstarať vlastný certifikát ordinovaného kňaza alebo si vybojovať fotku s cedníkom na doklady.</li>
+    </ul>
+    <h4>Čo to znamená v praxi na Slovensku?</h4>
+    <p>Na Slovensku nie je Cirkev Lietajúceho Špagetového Monštra štátom registrovanou cirkvou (na registráciu je potrebných 50 000 podpisov). Fungujeme ako voľné občianske a komunitné hnutie ľudí, ktorí zdieľajú rovnaký pohľad na svet, humor a hodnoty sekulárnej spoločnosti. Členstvo ťa k ničomu nezaväzuje – a kedykoľvek môžeš odísť bez toho, aby ťa niekto posielal do teplého piva.</p>
+    <p class="amen">Vitaj na palube, pirát. Ramen!</p>
+  </section>
+
+  <section class="page scroll" id="view-napisali-o-nas" hidden>
+    <h2>Napísali o nás</h2>
+    <ul class="press">
+      <li><a href="https://www.humanisti.sk/2022/10/19/pastafarianizmus-je-nabozenstvo-21-storocia/" target="_blank" rel="noopener noreferrer">Pastafarianizmus je náboženstvo 21. storočia – Humanisti.sk</a><span class="src">humanisti.sk</span></li>
+      <li><a href="https://refresher.sk/128676-Rozhovor-s-pastafarianom-V-nasom-nebi-su-pekne-stripterky-a-pivo-tecie-potokom-zo-sopky" target="_blank" rel="noopener noreferrer">Rozhovor s pastafariánom: Špagetové monštrum je tolerantné | Refresher news</a><span class="src">refresher.sk</span></li>
+      <li><a href="https://www.lidovky.cz/ceska-pozice/pastafariani-cedniky-na-hlavu-v-igelitce-s-nim-velky-dojem-neudelate.A130906_220625_pozice_135613" target="_blank" rel="noopener noreferrer">Pastafariáni, cedníky na hlavu! V igelitce s ním velký dojem neuděláte. | Fórum | Lidovky.cz</a><span class="src">lidovky.cz</span></li>
+      <li><a href="https://www.startitup.sk/svet-udajne-stvorilo-lietajuce-spagetove-monstrum-stupencom-pastafarianov-je-aj-znamy-novinar/" target="_blank" rel="noopener noreferrer">Známy slovenský novinár je ministrom pastafariánov</a><span class="src">startitup.sk</span></li>
+      <li><a href="https://www.idnes.cz/xman/styl/pastafariani-cirkev-letajici-spagetove-prisery-cednik.A171219_182248_xman-styl_fro" target="_blank" rel="noopener noreferrer">Církve a jejich parodie: proroci v tryskáčích a uctívači špaget - iDNES.cz</a><span class="src">idnes.cz</span></li>
+      <li><a href="https://najky.sk/najzvlastnejsie-svetove-nabozenstva-1-cast-pastafarianstvo-spagetova-prisera/" target="_blank" rel="noopener noreferrer">Najzvláštnejšie svetové náboženstvá 1.časť: Pastafariánstvo a jeho špagetová príšera</a><span class="src">najky.sk</span></li>
+      <li><a href="https://www.britannica.com/topic/Flying-Spaghetti-Monster" target="_blank" rel="noopener noreferrer">Flying Spaghetti Monster | Description, History, &amp; Facts | Britannica</a><span class="src">britannica.com</span></li>
+    </ul>
+  </section>
+
+  <section class="page scroll" id="view-registracia" hidden>
+    <h2>Registrácia</h2>
+    <form id="reg-form" action="https://formsubmit.co/pasta@pitra.sk" method="POST">
+      <input type="hidden" name="_subject" value="Nová registrácia">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label>Meno
+        <input type="text" name="meno" autocomplete="given-name" required>
+      </label>
+      <label>Priezvisko
+        <input type="text" name="priezvisko" autocomplete="family-name" required>
+      </label>
+      <label>Prezývka
+        <input type="text" name="prezyvka" autocomplete="nickname">
+      </label>
+      <label>Mesto alebo obec
+        <span class="ac">
+          <input type="text" id="mesto" name="mesto" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="mesto-list" aria-autocomplete="list" placeholder="Začni písať názov…" required>
+          <ul id="mesto-list" role="listbox" hidden></ul>
+        </span>
+      </label>
+      <input type="hidden" id="krajina" name="krajina" value="">
+      <label>E-mail
+        <input type="email" name="email" autocomplete="email" required>
+      </label>
+      <button class="send" type="submit">Odoslať registráciu</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+    <p class="muted">Zoznam obcí: Ministerstvo vnútra SR (CC0), GeoNames (CC BY 4.0)</p>
+  </section>
+
+  <section class="page scroll" id="view-kontakt" hidden>
+    <h2>Kontakt</h2>
+    <ul class="press">
+      <li><a href="mailto:pasta@pitra.sk">pasta@pitra.sk</a><span class="src">Napíš nám e-mail</span></li>
+      <li><a href="#registracia">Vyplň registráciu</a><span class="src">Chceš sa k nám pridať?</span></li>
+    </ul>
+  </section>
+</main>
+
+<nav aria-label="Hlavná navigácia">
+  <a href="#kto-sme" title="Kto sme">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    <span class="lbl">Kto sme</span>
+  </a>
+  <a href="#napisali-o-nas" title="Napísali o nás">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13a1 1 0 0 1 1 1v15H6a2 2 0 0 1-2-2z"/><path d="M18 9h2a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2h-1"/><path d="M8 8h6M8 12h6M8 16h4"/></svg>
+    <span class="lbl">Napísali o nás</span>
+  </a>
+  <a href="#registracia" title="Registrácia">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+    <span class="lbl">Registrácia</span>
+  </a>
+  <a href="#kontakt" title="Kontakt">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+    <span class="lbl">Kontakt</span>
+  </a>
+</nav>
+
+<script>
+(function () {
+  var views = ['kto-sme', 'napisali-o-nas', 'registracia', 'kontakt'];
+  var names = { 'kto-sme': 'Kto sme', 'napisali-o-nas': 'Napísali o nás', 'registracia': 'Registrácia', 'kontakt': 'Kontakt' };
+  var base = 'Cirkev Lietajúceho špagetového monštra – Pastafariáni Česko-Slovensko';
+  function route() {
+    var id = location.hash.slice(1);
+    if (views.indexOf(id) < 0) id = 'home';
+    document.body.setAttribute('data-view', id);
+    views.forEach(function (v) { document.getElementById('view-' + v).hidden = (v !== id); });
+    Array.prototype.forEach.call(document.querySelectorAll('nav a'), function (a) {
+      if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    document.title = id === 'home' ? base : names[id] + ' – ' + base;
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  // Zatvorenie sekcie klikom mimo nej alebo klávesom Esc
+  var downOutside = false;
+  function outside(t) { return !(t.closest && t.closest('.page, nav, .brand, .zoom-btn')); }
+  function isHome() { return document.body.getAttribute('data-view') === 'home'; }
+  document.addEventListener('pointerdown', function (e) { downOutside = outside(e.target); });
+  document.addEventListener('click', function (e) {
+    if (downOutside && outside(e.target) && !isHome()) location.hash = '';
+    downOutside = false;
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !isHome() && !(e.target.closest && e.target.closest('input'))) location.hash = '';
+  });
+})();
+
+// Našepkávač obcí (načíta externý súbor mesta.json, ak je v repozitári, inak funguje ako voľné textové pole)
+(function () {
+  var input = document.getElementById('mesto');
+  var list = document.getElementById('mesto-list');
+  var krajinaInput = document.getElementById('krajina');
+  var obce = [];
+  var activeIdx = -1;
+
+  function norm(s) {
+    return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  fetch('./mesta.json')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+      if (!data) return;
+      ['sk', 'cz'].forEach(function (code) {
+        if (typeof data[code] === 'string') {
+          data[code].split('|').forEach(function (name) {
+            if (name) obce.push({ name: name, norm: norm(name), country: code.toUpperCase() });
+          });
+        }
+      });
+    })
+    .catch(function () {});
+
+  function closeList() {
+    list.hidden = true;
+    list.innerHTML = '';
+    input.setAttribute('aria-expanded', 'false');
+    activeIdx = -1;
+  }
+
+  function selectItem(item) {
+    input.value = item.name;
+    krajinaInput.value = item.country;
+    closeList();
+  }
+
+  input.addEventListener('input', function () {
+    krajinaInput.value = '';
+    var q = norm(input.value.trim());
+    if (!q || !obce.length) { closeList(); return; }
+    var starts = [], contains = [];
+    for (var i = 0; i < obce.length; i++) {
+      var idx = obce[i].norm.indexOf(q);
+      if (idx === 0) starts.push(obce[i]);
+      else if (idx > 0) contains.push(obce[i]);
+      if (starts.length + contains.length >= 25) break;
+    }
+    var matches = starts.concat(contains).slice(0, 12);
+    if (!matches.length) { closeList(); return; }
+    list.innerHTML = '';
+    matches.forEach(function (m, i) {
+      var li = document.createElement('li');
+      li.setAttribute('role', 'option');
+      li.innerHTML = '<span>' + m.name + '</span><small>' + m.country + '</small>';
+      li.addEventListener('pointerdown', function (e) { e.preventDefault(); selectItem(m); });
+      list.appendChild(li);
+    });
+    list.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+    activeIdx = -1;
+  });
+
+  input.addEventListener('keydown', function (e) {
+    var items = list.querySelectorAll('li');
+    if (list.hidden || !items.length) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      activeIdx = (activeIdx + 1) % items.length;
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      activeIdx = (activeIdx - 1 + items.length) % items.length;
+    } else if (e.key === 'Enter' && activeIdx >= 0) {
+      e.preventDefault();
+      items[activeIdx].dispatchEvent(new Event('pointerdown'));
+      return;
+    } else if (e.key === 'Escape') {
+      closeList();
+      return;
+    } else {
+      return;
+    }
+    Array.prototype.forEach.call(items, function (el, idx) {
+      el.setAttribute('aria-selected', idx === activeIdx ? 'true' : 'false');
+    });
+  });
+
+  input.addEventListener('blur', function () { setTimeout(closeList, 150); });
+})();
+
+// AJAX odoslanie formulára bez opustenia stránky
+(function () {
+  var form = document.getElementById('reg-form');
+  var status = document.getElementById('status');
+  var btn = form.querySelector('button.send');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (form.querySelector('[name="_honey"]').value) return;
+    btn.disabled = true;
+    status.textContent = 'Odosielam registráciu…';
+
+    var data = new FormData(form);
+    fetch('https://formsubmit.co/ajax/pasta@pitra.sk', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: data
+    })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function () {
+        form.reset();
+        status.textContent = 'Ďakujeme! Tvoja registrácia bola odoslaná. Ramen!';
+      })
+      .catch(function () {
+        status.textContent = 'Odoslanie zlyhalo. Skús to znova alebo nám napíš na pasta@pitra.sk.';
+      })
+      .finally(function () {
+        btn.disabled = false;
+      });
+  });
+})();
+</script>
+</body>
+</html>
