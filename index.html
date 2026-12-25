@@ -307,7 +307,7 @@
 
   <section class="page scroll" id="view-registracia" hidden>
     <h2>Registrácia</h2>
-    <form action="mailto:pasta@pitra.sk" method="post" enctype="text/plain">
+    <form action="mailto:info@pastafariani.com" method="post" enctype="text/plain">
       <label>Prezývka
         <input type="text" name="prezyvka" autocomplete="nickname" maxlength="80" required>
       </label>
@@ -316,9 +316,9 @@
       </label>
       <details class="privacy" open>
         <summary>Ochrana osobných údajov</summary>
-        <p>Prevádzkovateľ Marek Pitra (kontakt <a href="mailto:pasta@pitra.sk">pasta@pitra.sk</a>) spracuje prezývku, e-mail a údaj o registrácii na vybavenie vašej žiadosti. Právnym základom je váš výslovný súhlas. Registrácia môže vypovedať o náboženskom presvedčení.</p>
+        <p>Prevádzkovateľ Marek Pitra (kontakt <a href="mailto:info@pastafariani.com">info@pastafariani.com</a>) spracuje prezývku, e-mail a údaj o registrácii na vybavenie vašej žiadosti. Právnym základom je váš výslovný súhlas. Registrácia môže vypovedať o náboženskom presvedčení.</p>
         <p>Údaje sa uchovávajú počas platnosti registrácie. Nevybavené žiadosti vymažeme do 30 dní od prijatia. Po ukončení registrácie alebo odvolaní súhlasu údaje bez zbytočného odkladu vymažeme, ak zákon nevyžaduje ich uchovanie. Formulár pripraví správu vo vašom e-mailovom programe. Odošlete ju na adresu prevádzkovateľa. Prístup k správe môže mať poskytovateľ e-mailovej schránky prevádzkovateľa.</p>
-        <p>Súhlas môžete kedykoľvek odvolať e-mailom na <a href="mailto:pasta@pitra.sk">pasta@pitra.sk</a>. Môžete požiadať o prístup, opravu, vymazanie, obmedzenie spracúvania alebo prenosnosť údajov a podať sťažnosť na <a href="https://dataprotection.gov.sk/" target="_blank" rel="noopener noreferrer">Úrad na ochranu osobných údajov SR</a>.</p>
+        <p>Súhlas môžete kedykoľvek odvolať e-mailom na <a href="mailto:info@pastafariani.com">info@pastafariani.com</a>. Môžete požiadať o prístup, opravu, vymazanie, obmedzenie spracúvania alebo prenosnosť údajov a podať sťažnosť na <a href="https://dataprotection.gov.sk/" target="_blank" rel="noopener noreferrer">Úrad na ochranu osobných údajov SR</a>.</p>
       </details>
       <label class="consent">
         <input type="checkbox" name="suhlas" value="Výslovný súhlas so spracovaním registrácie" required>
@@ -434,7 +434,7 @@
     var body = words.nickname + ': ' + data.get('prezyvka') + '\n' + words.email + ': ' + data.get('email') +
       '\n' + form.querySelector('.consent span').textContent.trim() + '\n' + words.time + ': ' + new Date().toISOString();
     status.textContent = words.status;
-    window.location.href = 'mailto:pasta@pitra.sk?subject=' + encodeURIComponent(words.subject) + '&body=' + encodeURIComponent(body);
+    window.location.href = 'mailto:info@pastafariani.com?subject=' + encodeURIComponent(words.subject) + '&body=' + encodeURIComponent(body);
   });
 })();
 </script>
@@ -466,11 +466,11 @@
     es: 'El Monstruo de Espagueti Volador con cerveza y las banderas eslovaca y checa'
   };
   var mail = {
-    sk: { nickname: 'Prezývka', email: 'E-mail', time: 'Čas UTC', subject: 'Žiadosť o registráciu', status: 'Odošlite pripravenú správu vo svojom e-mailovom programe. Ak sa neotvorí, napíšte na pasta@pitra.sk.' },
-    cs: { nickname: 'Přezdívka', email: 'E-mail', time: 'Čas UTC', subject: 'Žádost o registraci', status: 'Odešlete připravenou zprávu ve svém e-mailovém programu. Pokud se neotevře, napište na pasta@pitra.sk.' },
-    en: { nickname: 'Nickname', email: 'Email', time: 'UTC time', subject: 'Registration request', status: 'Send the prepared message in your email application. If it does not open, email pasta@pitra.sk.' },
-    it: { nickname: 'Soprannome', email: 'Email', time: 'Ora UTC', subject: 'Richiesta di registrazione', status: 'Invia il messaggio preparato dal tuo programma di posta. Se non si apre, scrivi a pasta@pitra.sk.' },
-    es: { nickname: 'Apodo', email: 'Correo', time: 'Hora UTC', subject: 'Solicitud de registro', status: 'Envía el mensaje preparado desde tu programa de correo. Si no se abre, escribe a pasta@pitra.sk.' }
+    sk: { nickname: 'Prezývka', email: 'E-mail', time: 'Čas UTC', subject: 'Žiadosť o registráciu', status: 'Odošlite pripravenú správu vo svojom e-mailovom programe. Ak sa neotvorí, napíšte na info@pastafariani.com.' },
+    cs: { nickname: 'Přezdívka', email: 'E-mail', time: 'Čas UTC', subject: 'Žádost o registraci', status: 'Odešlete připravenou zprávu ve svém e-mailovém programu. Pokud se neotevře, napište na info@pastafariani.com.' },
+    en: { nickname: 'Nickname', email: 'Email', time: 'UTC time', subject: 'Registration request', status: 'Send the prepared message in your email application. If it does not open, email info@pastafariani.com.' },
+    it: { nickname: 'Soprannome', email: 'Email', time: 'Ora UTC', subject: 'Richiesta di registrazione', status: 'Invia il messaggio preparato dal tuo programma di posta. Se non si apre, scrivi a info@pastafariani.com.' },
+    es: { nickname: 'Apodo', email: 'Correo', time: 'Hora UTC', subject: 'Solicitud de registro', status: 'Envía el mensaje preparado desde tu programa de correo. Si no se abre, escribe a info@pastafariani.com.' }
   };
   var home = {
     cs: {
