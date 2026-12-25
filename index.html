@@ -19,7 +19,7 @@
   body { background: var(--bg); color: var(--ink); line-height: 1.55;
          font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .bg { position: fixed; inset: 0; z-index: -2; margin: 0; background: #8fb4dc; overflow: hidden; }
+  .bg { position: fixed; inset: 0; z-index: 0; margin: 0; background: #8fb4dc; overflow: hidden; }
   .bg picture { position: absolute; inset: 0; display: block; }
   .bg img { display: block; width: 100%; height: 100%; }
   .bg .blur img { object-fit: cover; object-position: center; filter: blur(26px) saturate(1.1); transform: scale(1.12); }
@@ -32,11 +32,15 @@
   .privacy { font-size: .9rem; }
   .privacy summary { cursor: pointer; font-weight: 700; }
   .privacy p { margin: .55rem 0 0; }
-  .shade { position: fixed; inset: 0; z-index: -1; background: rgba(10,20,35,.62); opacity: 0; transition: opacity .25s ease; pointer-events: none; }
+  .shade { position: fixed; inset: 0; z-index: 1; background: rgba(10,20,35,.62); opacity: 0; transition: opacity .25s ease; pointer-events: none; }
   body:not([data-view="home"]) .shade { opacity: 1; }
 
   main { min-height: 100vh; min-height: 100dvh; padding: calc(4.75rem + env(safe-area-inset-top, 0px)) max(1.25rem, env(safe-area-inset-right, 0px)) calc(2.5rem + env(safe-area-inset-bottom, 0px)) max(1.25rem, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; align-items: center; }
-  .brand { color: #fff; text-decoration: none; font-weight: 700; font-size: 1.1rem; text-align: center; margin: .25rem 0 1.25rem; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+  main { position: relative; z-index: 2; pointer-events: none; }
+  main > * { pointer-events: auto; }
+  body:not([data-view="home"]) .bg { cursor: pointer; }
+  .brand { color: #3f2e17; text-decoration: none; font-weight: 700; font-size: .95rem; text-align: center; margin: .25rem 0 1rem;
+    background: linear-gradient(#f6ebcb, #e9d6a4); border: 1px solid #9a7b43; border-radius: 4px; padding: .35rem .85rem; }
   body[data-view="home"] .brand { display: none; }
   .page[hidden] { display: none; }
   .page { width: 100%; max-width: 36rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.5rem; }
@@ -96,7 +100,7 @@
   .scroll p { margin: 0 0 1rem; }
   .scroll .amen { text-align: center; font-weight: 700; font-style: italic; font-size: 1.15rem; }
   .press { margin-bottom: 1rem; }
-  body:not([data-view="home"]) .brand { display: none; }
+
   #view-registracia, #view-kontakt { max-width: 32rem; }
   .scroll label { color: #5a4423; font-weight: 700; }
   .scroll input[type="text"], .scroll input[type="email"] { font-family: inherit; color: #3f2e17; background: #fffaea;
@@ -218,7 +222,7 @@
 
 <main>
   <h1 class="sr-only">Cirkev Lietajúceho špagetového monštra – Pastafariáni Česko-Slovensko</h1>
-  <a class="brand" href="#">Cirkev Lietajúceho špagetového monštra</a>
+  <a class="brand" href="#">⌂ Domov</a>
 
   <section class="page scroll" id="view-kto-sme" hidden>
     <h2>Kto sme</h2>
@@ -404,17 +408,20 @@
   window.addEventListener('hashchange', route);
   route();
 
-  // Zatvorenie sekcie klikom mimo nej alebo klávesom Esc
-  var downOutside = false;
-  function outside(t) { return !(t.closest && t.closest('.page, nav, .brand, .languages')); }
+  // Návrat z ľubovoľnej sekcie kliknutím na pozadie vo všetkých jazykoch.
   function isHome() { return document.body.getAttribute('data-view') === 'home'; }
-  document.addEventListener('pointerdown', function (e) { downOutside = outside(e.target); });
-  document.addEventListener('click', function (e) {
-    if (downOutside && outside(e.target) && !isHome()) location.hash = '';
-    downOutside = false;
+  function goHome() {
+    if (isHome()) return;
+    if (location.hash) location.hash = '';
+    route();
+  }
+  document.querySelector('.bg').addEventListener('click', goHome);
+  document.querySelector('.brand').addEventListener('click', function (e) {
+    e.preventDefault();
+    goHome();
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !isHome() && !(e.target.closest && e.target.closest('input'))) location.hash = '';
+    if (e.key === 'Escape' && !isHome() && !(e.target.closest && e.target.closest('input'))) goHome();
   });
 })();
 
@@ -551,6 +558,9 @@
     lang = next;
     document.documentElement.lang = lang;
     document.body.dataset.language = lang;
+    document.querySelector('.brand').textContent = '⌂ ' + {
+      sk: 'Domov', cs: 'Domů', en: 'Home', it: 'Home', es: 'Inicio'
+    }[lang];
     renderHome();
     nodes.forEach(function (item) {
       var translated = item.entry[langIndex[lang]];
